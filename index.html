@@ -3669,7 +3669,9 @@ function extractAirportNotamBlock(bulletinText, icao){
 const IB_NOTAM_ID_RE = /^\*?[A-Z]{2,5}\s?\d{4,5}\/\d{2}\b/;
 
 function extractIberiaAirportBlock(text, icao){
-  const re = new RegExp('\\n'+icao+'\\s*/\\s*[A-Z]{3}\\s*\\n([\\s\\S]*?)(?=\\n[A-Z]{4}\\s*/\\s*[A-Z]{3}\\s*\\n|\\n\\s*ENROUTE INFORMATION|$)', 'i');
+  // el bloque termina en el siguiente aeropuerto ("LEIB / IBZ") o en la siguiente sección del boletín
+  // ("ENROUTE   INFORMATION", con varios espacios tal como lo lee el iPad)
+  const re = new RegExp('\\n'+icao+'\\s*/\\s*[A-Z]{3}\\s*\\n([\\s\\S]*?)(?=\\n[A-Z]{4}\\s*/\\s*[A-Z]{3}\\s*\\n|\\n\\s*(?:ENROUTE|AEROPLANE|FLIGHT\\s+LEG|AERODROME|GENERAL|SPECIAL\\s+INFO)\\s+INFORMATION|\\n\\s*ENROUTE\\s+INFORMATION|\\n[A-Z]{3,4}\\s*/\\s*[A-Z][A-Z ]{3,}\\s*\\n|$)', 'i');
   const m = text.match(re);
   return m ? m[1] : null;
 }
@@ -8681,6 +8683,9 @@ function parseIberiaAltSummary(text){
 // Los alternativos de la tabla pasan a ser los alternativos del vuelo (así salen también en MET y NOTAM),
 // con su ventana de meteo = STA + tiempo al alternativo ± 1 h
 function applyIberiaAltSummary(list){
+  // el OFP a veces repite un alternativo en la tabla (LEZG dos veces): cada uno una sola vez
+  const seen = new Set();
+  list = list.filter(a=>{ if(seen.has(a.icao)) return false; seen.add(a.icao); return true; });
   ibFlightData.altSummary = list;
   document.getElementById('altRows').innerHTML=''; altSeq=0;
   list.forEach(a=>addAlt(a.icao));
@@ -8739,7 +8744,8 @@ async function handleIberiaOfpUpload(fileList){
   resetSetupConfirmed();
 
   const taken = new Set();
-  const iberiaFiles = files.map(file=>{
+  // TERRA (carta de terreno) no se usa: se ignora sin avisar
+  const iberiaFiles = files.filter(f=>!/TERRA/i.test(f.name)).map(file=>{
     const role = guessIberiaRole(file.name, taken);
     if(role) taken.add(role);
     return {file, role};
@@ -8860,6 +8866,7 @@ async function handleIberiaOfpUpload(fileList){
       }
       const airports = getAirportRoleList();
       notamWantedCount = airports.length;
+      window.__ibNotamText = notamText;
       notamDataMap = buildIberiaNotamMap(notamText, airports);
       if(airports.length){
         selectedNotamAirport = airports[0].code;
