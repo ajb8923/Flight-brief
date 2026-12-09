@@ -637,6 +637,45 @@ body.vp-no-scroll{overflow:hidden;}
 #fuelTankerRow.tanker-on label{color:var(--amber);font-weight:700;}
 #fuelTankerRow.tanker-on input{color:var(--amber);font-weight:700;border-color:rgba(242,169,0,.6);}
 .vp-ct-bar.cat{background:linear-gradient(90deg,rgb(143,227,214) 0 25%,rgb(132,176,44) 25% 50%,rgb(184,98,10) 50% 75%,rgb(163,18,90) 75%);}
+.f2-card .f2-sec{margin:14px -18px 0;padding:7px 18px;background:rgba(255,255,255,.04);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:600 11.5px 'Inter',sans-serif;letter-spacing:.12em;color:#8fb3ff;text-align:center;}
+.f2-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.f2-row>label{font-size:14px;color:var(--text);flex:1 1 auto;}
+.f2-val{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;text-align:right;color:#6ea8ff;font-family:'JetBrains Mono',monospace;font-size:13px;}
+.f2-val input,.f2-val select{width:auto;min-width:0;padding:6px 8px;font-size:13px;background:var(--surface-2,#0f1b31);color:var(--text);border:1px solid var(--line);border-radius:8px;font-family:'JetBrains Mono',monospace;color-scheme:dark;}
+.f2-val select{min-width:92px;padding-right:26px;}
+.f2-val input[type=date]{width:140px;}
+.f2-t{width:70px !important;text-align:center;}
+.f2-apt{width:78px !important;text-transform:uppercase;text-align:center;}
+.f2-u,.f2-tz{color:var(--muted);font-size:11.5px;}
+.f2-tz{color:#6ea8ff;}
+.f2-sub{padding-left:14px;border-left:2px solid rgba(110,168,255,.25);}
+.f2-note{margin:4px 0 8px;}
+.f2-res .f2-val{color:#6ea8ff;}
+.f2-big{font-size:14.5px;}
+.f2-big small,.f2-val small{color:var(--muted);font-size:11px;}
+.f2-bad{color:var(--danger) !important;}
+.f2-warnv{color:var(--amber) !important;}
+.f2-i{font-style:normal;color:var(--amber);cursor:pointer;margin-left:4px;}
+.f2-warn{margin-top:8px;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.45;border:1px solid var(--line);}
+.f2-warn.err{border-color:rgba(229,72,77,.55);background:rgba(229,72,77,.1);color:#ff8a8e;}
+.f2-warn.warn{border-color:rgba(242,169,0,.5);background:rgba(242,169,0,.08);color:var(--amber);}
+.f2-warn.info{color:var(--muted);}
+.f2-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:10px 0;}
+.f2-del{color:var(--danger) !important;}
+.f2-man{margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;}
+.f2-man summary{cursor:pointer;color:#8fb3ff;font-size:13.5px;padding:4px 0;}
+.f2-cum{margin:10px 0;}
+.f2-cum-h{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:12px 0 6px;}
+.f2-bar{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:7px 0;font-size:13px;}
+.f2-bar-v{font-family:'JetBrains Mono',monospace;color:#6ea8ff;font-size:12.5px;}
+.f2-bar-t{grid-column:1/3;height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;}
+.f2-bar-t div{height:100%;border-radius:3px;}
+.f2-log{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:2px 10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.f2-log-t{grid-row:1/3;font-size:10.5px;padding:3px 6px;border-radius:6px;background:rgba(110,168,255,.12);color:#8fb3ff;}
+.f2-log-m{grid-column:2;color:var(--muted);font-size:11.5px;}
+.f2-x{grid-row:1/3;grid-column:3;background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 8px;}
+.f2-infobox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:3000;width:min(560px,92vw);background:var(--surface-2);border:1px solid var(--amber);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.5;color:var(--text);box-shadow:0 14px 40px -10px rgba(0,0,0,.8);}
+.f2-info-close{margin-top:10px;text-align:right;color:var(--amber);font-weight:600;cursor:pointer;}
 /* ---------- Avisos de app sin conexión / actualización ---------- */
 .app-toast{
   position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%) translateY(20px);
@@ -1237,168 +1276,94 @@ body.vp-no-scroll{overflow:hidden;}
 
   <!-- ================= FTL ================= -->
   <section class="panel" id="panel-ftl">
+    <div class="card f2-card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>FTL cockpit · OM-A cap. 7</h3>
+      <p class="sub">Calculadora de una actividad para pilotos (B787). Horas en <b>UTC</b>; los resultados salen en UTC y en hora local. Toca <b>ⓘ</b> para ver el apartado del OM-A.</p>
 
-    <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>FDP máximo</h3>
-      <p class="sub">Basado en el capítulo 7 del MOP-A (Rev. 192) y ORO.FTL.205 / AESA. Tabla básica de aclimatados, estado desconocido, y extensión sin descanso en vuelo (máx. 2 veces / 7 días).</p>
+      <div class="f2-sec">BASE</div>
+      <div class="f2-row"><label>Base</label><div class="f2-val"><input id="f2Base" class="f2-apt" value="MAD" list="f2AptList" oninput="calcFtl2()"><span class="f2-tz" id="f2BaseTz"></span></div></div>
 
-      <div class="ftl-grid">
-        <div class="field"><label>Hora de presentación</label><input type="time" id="ftlReport" oninput="calcFtl()"></div>
-        <div class="field"><label>Nº de sectores</label><input type="number" id="ftlSectors" min="1" max="10" value="1" oninput="calcFtl()"></div>
-        <div class="field">
-          <label>Aclimatación</label>
-          <select id="ftlAcclim" onchange="calcFtl()">
-            <option value="BD">Aclimatado (B/D)</option>
-            <option value="X">Desconocida (X)</option>
-          </select>
-        </div>
+      <div class="f2-sec">IMAGINARIA</div>
+      <div class="f2-row"><label>Imaginaria</label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Sby" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+      <div id="f2SbyBlk" class="f2-sub">
+        <div class="f2-row"><label>Inicio imaginaria</label><div class="f2-val"><input type="date" id="f2SbyD" onchange="calcFtl2()"><input id="f2SbyT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
+        <div class="f2-row"><label>Llamada de la compañía</label><div class="f2-val"><input type="date" id="f2CallD" onchange="calcFtl2()"><input id="f2CallT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
       </div>
 
-      <div class="ftl-result">
-        <div>
-          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">FDP máximo básico</div>
-          <div class="num" id="ftlBasicResult">--:--</div>
-        </div>
-        <span class="badge" id="ftlBasicBadge">Pendiente</span>
+      <div class="f2-sec">PRESENTACIÓN</div>
+      <div class="f2-row"><label>Aeropuerto</label><div class="f2-val"><input id="f2RepApt" class="f2-apt" value="MAD" list="f2AptList" oninput="calcFtl2()"><span class="f2-tz" id="f2RepTz"></span></div></div>
+      <div class="f2-row"><label>Presentación</label><div class="f2-val"><input type="date" id="f2RepD" onchange="calcFtl2()"><input id="f2RepT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
+      <div class="f2-row"><label>o desde el STD <i class="f2-i" onclick="f2Info('rep')">ⓘ</i></label><div class="f2-val"><input id="f2Std" class="f2-t" inputmode="numeric" maxlength="5" placeholder="STD" oninput="autoColon(this)"><span class="f2-u">UTC</span><button class="btn btn-ghost btn-sm" onclick="f2FromStd()">Calcular</button></div></div>
+      <div class="f2-row"><label>Aclimatación <i class="f2-i" onclick="f2Info('acc')">ⓘ</i></label><div class="f2-val"><select id="f2Acc" onchange="calcFtl2()"><option value="ok">Aclimatado</option><option value="x">Desconocida (X)</option><option value="calc">Calcular (Cuadro 1)</option><option value="auto">Automático (registro)</option></select></div></div>
+      <div id="f2AccBlk" class="f2-sub">
+        <div class="f2-row"><label>Aeropuerto donde estabas aclimatado</label><div class="f2-val"><input id="f2AccApt" class="f2-apt" list="f2AptList" placeholder="MAD" oninput="calcFtl2()"></div></div>
+        <div class="f2-row"><label>Presentación allí (1ª actividad de la rotación)</label><div class="f2-val"><input type="date" id="f2AccD" onchange="calcFtl2()"><input id="f2AccT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
+      </div>
+      <div class="f2-row"><label>Presentación retrasada <i class="f2-i" onclick="f2Info('del')">ⓘ</i></label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Del" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+      <div id="f2DelBlk" class="f2-sub">
+        <div class="f2-row"><label>Presentación original</label><div class="f2-val"><input type="date" id="f2DelOD" onchange="calcFtl2()"><input id="f2DelOT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
+        <div class="f2-row"><label>2º aviso de retraso (opcional)</label><div class="f2-val"><input type="date" id="f2Del2D" onchange="calcFtl2()"><input id="f2Del2T" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
+        <p class="sub f2-note">La presentación de arriba es la <b>retrasada</b> (la nueva hora).</p>
       </div>
 
-      <div class="field" style="margin-top:16px;">
-        <label>Modo de FDP</label>
-        <select id="ftlMode" onchange="calcFtl()">
-          <option value="none">Sin extensión</option>
-          <option value="ext">Extensión sin descanso en vuelo (7.2.1.1)</option>
-          <option value="split">Actividad partida (7.2.1.2)</option>
-          <option value="rest">Descanso en vuelo — tripulación aumentada (7.2.1.3)</option>
-        </select>
-        <p class="sub" style="margin-top:4px">Los tres modos son excluyentes entre sí — no se pueden combinar en el mismo FDP.</p>
+      <div class="f2-sec">SECTORES Y EXTENSIONES</div>
+      <div class="f2-row"><label>Sectores</label><div class="f2-val"><select id="f2Sec" onchange="calcFtl2()"><option value="2">1-2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></div>
+      <div class="f2-row"><label>Descanso en vuelo <i class="f2-i" onclick="f2Info('ifr')">ⓘ</i></label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Ifr" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+      <div id="f2IfrBlk" class="f2-sub">
+        <div class="f2-row"><label>Pilotos</label><div class="f2-val"><select id="f2IfrPil" onchange="calcFtl2()"><option value="3">3</option><option value="4">4</option></select><span class="f2-u">Litera clase 1 (B787)</span></div></div>
+        <div class="f2-row"><label>Un sector de más de 9 h (máx. 2 sectores)</label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Ifr9" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+        <div class="f2-row"><label>Descanso mínimo NO logrado</label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2IfrNo" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+      </div>
+      <div class="f2-row"><label>Actividad partida <i class="f2-i" onclick="f2Info('split')">ⓘ</i></label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Split" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+      <div id="f2SplitBlk" class="f2-sub">
+        <div class="f2-row"><label>Pausa en tierra (sin pre/post-vuelo ni traslados)</label><div class="f2-val"><input id="f2SplitBrk" class="f2-t" inputmode="numeric" maxlength="5" placeholder="03:30" oninput="autoColon(this);calcFtl2()"><span class="f2-u">h</span></div></div>
+      </div>
+      <div class="f2-row"><label>Extensión de 1 h <i class="f2-i" onclick="f2Info('ext')">ⓘ</i></label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Ext" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+      <div id="f2ExtBlk" class="f2-sub">
+        <div class="f2-row"><label>Extensiones ya usadas en los 7 días anteriores</label><div class="f2-val"><select id="f2ExtPrev" onchange="calcFtl2()"><option>0</option><option>1</option><option>2</option></select></div></div>
       </div>
 
-      <div id="ftlExtBlock" style="display:none;margin-top:12px;">
-        <div class="ftl-result">
-          <div>
-            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">FDP máximo con extensión</div>
-            <div class="num" id="ftlExtResult">--:--</div>
-          </div>
-          <span class="badge" id="ftlExtBadge">—</span>
-        </div>
-        <p class="sub" id="ftlWoclNote" style="margin-top:8px"></p>
-        <p class="sub" style="margin-top:6px">Requiere: descanso pre y post +2h, <b>o</b> descanso posterior +4h. Máximo 2 veces en 7 días consecutivos.</p>
-      </div>
+      <div class="f2-sec">ÚLTIMO CALZOS</div>
+      <div class="f2-row"><label>Tiempo de bloque estimado</label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Blk" onchange="calcFtl2()"><span class="track"></span></label><input id="f2BlkT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">h</span></div></div>
+      <div id="f2OutLatest"></div>
 
-      <div id="ftlSplitBlock" style="display:none;margin-top:12px;">
-        <div class="ftl-grid">
-          <div class="field"><label>Descanso parcial en tierra (HH:MM)</label><input type="text" id="ftlSplitBreak" inputmode="numeric" maxlength="5" placeholder="03:30" oninput="autoColon(this);calcFtl()"></div>
-        </div>
-        <div class="ftl-result" style="margin-top:10px">
-          <div>
-            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">FDP máximo con actividad partida</div>
-            <div class="num" id="ftlSplitResult">--:--</div>
-          </div>
-          <span class="badge" id="ftlSplitBadge">—</span>
-        </div>
-        <p class="sub" style="margin-top:6px">Descanso parcial mínimo 3h consecutivas (sin contar pre/post-vuelo ni traslados, mínimo 30 min de traslado). Extensión máxima: 50% del descanso parcial. El descanso cuenta íntegro como FDP. No puede seguir a un descanso reducido.</p>
-      </div>
+      <div class="f2-sec">PERÍODO DE ACTIVIDAD DE VUELO (FDP)</div>
+      <div class="f2-row"><label>Calzos reales (on-block)</label><div class="f2-val"><input type="date" id="f2OnD" onchange="calcFtl2()"><input id="f2OnT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
+      <div class="f2-row"><label>Tiempo de vuelo (calzos a calzos)</label><div class="f2-val"><input id="f2Flt" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">h</span></div></div>
+      <div id="f2OutFdp"></div>
+      <div class="f2-row"><label>Aeropuerto final del FDP</label><div class="f2-val"><input id="f2EndApt" class="f2-apt" list="f2AptList" placeholder="EZE" oninput="calcFtl2()"><span class="f2-tz" id="f2EndTz"></span></div></div>
 
-      <div id="ftlRestBlock" style="display:none;margin-top:12px;">
-        <div class="ftl-grid">
-          <div class="field">
-            <label>Flota</label>
-            <select id="ftlRestFleet" onchange="calcFtl()">
-              <option value="b787">B787 (Clase 1, excepto EC-OGY)</option>
-              <option value="b787ogy">B787 EC-OGY (Clase 2)</option>
-              <option value="b737">B737 (sin instalación)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Tripulantes adicionales</label>
-            <select id="ftlRestCrew" onchange="calcFtl()">
-              <option value="1">+1</option>
-              <option value="2">+2</option>
-            </select>
-          </div>
-        </div>
-        <div class="toggle-row" style="margin-top:10px;">
-          <label style="font-size:12.5px;font-weight:500">¿1 sector &gt;9h continuas y máx. 2 sectores?</label>
-          <label class="switch">
-            <input type="checkbox" id="ftlRestLongSector" onchange="calcFtl()">
-            <span class="track"></span>
-          </label>
-        </div>
-        <div class="ftl-result" style="margin-top:10px">
-          <div>
-            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">FDP máximo con descanso en vuelo</div>
-            <div class="num" id="ftlRestResult">--:--</div>
-          </div>
-          <span class="badge" id="ftlRestBadge">—</span>
-        </div>
-        <p class="sub" style="margin-top:6px">Descanso mínimo en vuelo: 90 min por tripulante (2h para los que estén a los mandos en el aterrizaje). Máx. 3 sectores. Descanso en fase de crucero. Descanso mínimo en destino: máx(actividad anterior, 14h).</p>
+      <div class="f2-sec">ACTIVIDAD</div>
+      <div class="f2-row"><label>Actividad tras el FDP</label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Post" onchange="calcFtl2()"><span class="track"></span></label></div></div>
+      <div id="f2PostBlk" class="f2-sub">
+        <div class="f2-row"><label>Fin de la actividad post-vuelo</label><div class="f2-val"><input type="date" id="f2PostD" onchange="calcFtl2()"><input id="f2PostT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
       </div>
+      <div id="f2OutDuty"></div>
+
+      <div class="f2-sec">DESCANSO</div>
+      <div class="f2-row"><label>Traslado al alojamiento &gt; 30 min <i class="f2-i" onclick="f2Info('rest')">ⓘ</i></label><div class="f2-val"><label class="switch"><input type="checkbox" id="f2Trav" onchange="calcFtl2()"><span class="track"></span></label><input id="f2TravMin" class="f2-t" inputmode="numeric" maxlength="3" placeholder="min" oninput="calcFtl2()"><span class="f2-u">min</span></div></div>
+      <div id="f2OutRest"></div>
+
+      <div class="f2-sec">REGISTRO Y ACUMULADOS</div>
+      <div class="f2-btns"><button class="btn btn-primary btn-sm" onclick="f2SaveDuty()">Guardar en el registro y preparar la siguiente</button></div>
+      <div class="f2-row"><label>Fin del último descanso semanal (si no está en el registro) <i class="f2-i" onclick="f2Info('rec')">ⓘ</i></label><div class="f2-val"><input type="date" id="f2RecD" onchange="calcFtl2()"><input id="f2RecT" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this);calcFtl2()"><span class="f2-u">UTC</span></div></div>
+      <div id="f2OutRec"></div>
+      <div id="f2OutCum"></div>
+      <details class="f2-man"><summary>Añadir actividad pasada o imaginaria</summary>
+        <div class="f2-row"><label>Tipo</label><div class="f2-val"><select id="f2MType"><option value="fdp">Vuelo (FDP)</option><option value="sby">Imaginaria sin activar</option><option value="gnd">Tierra / simulador / posicionamiento</option></select></div></div>
+        <div class="f2-row"><label>Inicio (presentación)</label><div class="f2-val"><input id="f2MApt1" class="f2-apt" list="f2AptList" placeholder="MAD"><input type="date" id="f2MD1"><input id="f2MT1" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this)"><span class="f2-u">UTC</span></div></div>
+        <div class="f2-row"><label>Fin de la actividad</label><div class="f2-val"><input id="f2MApt2" class="f2-apt" list="f2AptList" placeholder="MAD"><input type="date" id="f2MD2"><input id="f2MT2" class="f2-t" inputmode="numeric" maxlength="5" placeholder="--:--" oninput="autoColon(this)"><span class="f2-u">UTC</span></div></div>
+        <div class="f2-row"><label>Tiempo de vuelo</label><div class="f2-val"><input id="f2MFlt" class="f2-t" inputmode="numeric" maxlength="5" placeholder="00:00" oninput="autoColon(this)"><span class="f2-u">h</span></div></div>
+        <div class="f2-btns"><button class="btn btn-ghost btn-sm" onclick="f2AddManual()">Añadir al registro</button></div>
+      </details>
+      <div id="f2LogList"></div>
+      <div class="f2-btns"><button class="btn btn-ghost btn-sm" onclick="f2Export()">Exportar copia</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('f2ImpFile').click()">Importar copia</button><button class="btn btn-ghost btn-sm f2-del" onclick="f2ClearLog()">Borrar registro</button><input type="file" id="f2ImpFile" accept=".json,application/json" style="display:none" onchange="f2Import(this)"></div>
+
+      <div id="f2Warn"></div>
+      <div id="f2InfoBox" class="f2-infobox" style="display:none"></div>
+      <datalist id="f2AptList"></datalist>
     </div>
 
-    <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22M17.5 15H9"/></svg>Descanso mínimo requerido</h3>
-      <p class="sub">7.1.9.1 / 7.1.9.2 / 7.1.9.4 — descanso antes del próximo FDP.</p>
-
-      <div class="ftl-grid">
-        <div class="field">
-          <label>Ubicación</label>
-          <select id="restLocation" onchange="calcRest()">
-            <option value="base">En base</option>
-            <option value="away">Fuera de base</option>
-          </select>
-        </div>
-        <div class="field"><label>Actividad anterior (HH:MM)</label><input type="text" id="restPrevDuty" inputmode="numeric" maxlength="5" placeholder="10:30" oninput="autoColon(this);calcRest()"></div>
-      </div>
-
-      <div class="toggle-row" style="margin-top:14px;">
-        <label style="font-size:12.5px;font-weight:500">¿Diferencia horaria ≥ 4h en la rotación?</label>
-        <label class="switch">
-          <input type="checkbox" id="restTzToggle" onchange="calcRest()">
-          <span class="track"></span>
-        </label>
-      </div>
-
-      <div id="restTzBlock" style="display:none;margin-top:12px;">
-        <div class="ftl-grid">
-          <div class="field">
-            <label>Diferencia horaria máx.</label>
-            <select id="restTzDiff" onchange="calcRest()">
-              <option value="6">≤ 6h</option>
-              <option value="9">≤ 9h</option>
-              <option value="12">≤ 12h</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Horas desde presentación (rotación)</label>
-            <select id="restTzElapsed" onchange="calcRest()">
-              <option value="48">&lt; 48h</option>
-              <option value="72">48 – 71:59h</option>
-              <option value="96">72 – 95:59h</option>
-              <option value="999">≥ 96h</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="ftl-result">
-        <div>
-          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Descanso mínimo</div>
-          <div class="num" id="restResult">--:--</div>
-        </div>
-        <span class="badge" id="restBadge">Pendiente</span>
-      </div>
-      <p class="sub" id="restNote" style="margin-top:8px"></p>
-    </div>
-
-    <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Referencia rápida</h3>
-      <ul class="decoded-list">
-        <li><span class="k">WOCL</span><span>02:00–05:59 en la hora a la que está aclimatado el tripulante.</span></li>
-        <li><span class="k">Reserva</span><span>Máx. 24h por periodo individual; máx. 7 días consecutivos antes de descanso de recuperación prolongado.</span></li>
-        <li><span class="k">Descanso prolongado</span><span>Mínimo 36h con 2 noches locales; nunca más de 168h desde el anterior. 2 días locales, 2 veces al mes.</span></li>
-        <li><span class="k">Discrecionalidad</span><span>Solo ante circunstancias imprevistas tras la presentación: +2h (o +3h con tripulación incrementada). Descanso posterior nunca &lt;10h. No es herramienta de planificación.</span></li>
-      </ul>
-    </div>
   </section>
 
   <!-- ================= QRH ================= -->
@@ -1761,6 +1726,7 @@ function switchTab(name){
   if(name==='metar') ensureWxAirportsInit();
   if(name==='notam') ensureNotamAirportsInit();
   if(name==='briefing') renderBriefPreview();
+  if(name==='ftl') setTimeout(calcFtl2, 30);
   if(name==='mapas'){
     setTimeout(renderVProfFromStore, 60);
     setTimeout(()=>{ if(!satLeafletMap && (vpOfpRoutePoints() || state.routeText)) generateSatMap(); }, 120);
@@ -4189,165 +4155,490 @@ function extensionMaxSectors(encroachMin){
   return 2;
 }
 
-function calcFtl(){
-  saveAppState();
-  const reportStr = document.getElementById('ftlReport').value;
-  const sectors = parseInt(document.getElementById('ftlSectors').value)||1;
-  const acclim = document.getElementById('ftlAcclim').value;
-  const basicResEl = document.getElementById('ftlBasicResult');
-  const basicBadge = document.getElementById('ftlBasicBadge');
-  const mode = document.getElementById('ftlMode').value;
-  const extBlock = document.getElementById('ftlExtBlock');
-  const splitBlock = document.getElementById('ftlSplitBlock');
-  const restBlock = document.getElementById('ftlRestBlock');
-  extBlock.style.display = mode==='ext' ? 'block' : 'none';
-  splitBlock.style.display = mode==='split' ? 'block' : 'none';
-  restBlock.style.display = mode==='rest' ? 'block' : 'none';
-
-  if(!reportStr){
-    basicResEl.textContent='--:--'; basicBadge.textContent='Pendiente'; basicBadge.className='badge pending';
-    return;
+// ================= FTL COCKPIT (fase 1) — OM-A cap. 7 (Rev. 195) =================
+// Una actividad completa: presentación, aclimatación (Cuadro 1), imaginaria, retraso, sectores,
+// descanso en vuelo / actividad partida / extensión, discreción, último calzos, actividad y descanso.
+const F2_AIRPORTS = { // red habitual de Air Europa (funciona sin conexión); el resto sale de la base completa
+  MAD:['LEMD','Madrid-Barajas','Europe/Madrid'], BCN:['LEBL','Barcelona','Europe/Madrid'], PMI:['LEPA','Palma de Mallorca','Europe/Madrid'],
+  AGP:['LEMG','Málaga','Europe/Madrid'], VLC:['LEVC','Valencia','Europe/Madrid'], ALC:['LEAL','Alicante','Europe/Madrid'], SVQ:['LEZL','Sevilla','Europe/Madrid'],
+  BIO:['LEBB','Bilbao','Europe/Madrid'], SCQ:['LEST','Santiago','Europe/Madrid'], VGO:['LEVX','Vigo','Europe/Madrid'], OVD:['LEAS','Asturias','Europe/Madrid'],
+  IBZ:['LEIB','Ibiza','Europe/Madrid'], MAH:['LEMH','Menorca','Europe/Madrid'], ZAZ:['LEZG','Zaragoza','Europe/Madrid'], VLL:['LEVD','Valladolid','Europe/Madrid'],
+  LPA:['GCLP','Gran Canaria','Atlantic/Canary'], TFN:['GCXO','Tenerife Norte','Atlantic/Canary'], TFS:['GCTS','Tenerife Sur','Atlantic/Canary'],
+  ACE:['GCRR','Lanzarote','Atlantic/Canary'], FUE:['GCFV','Fuerteventura','Atlantic/Canary'], SPC:['GCLA','La Palma','Atlantic/Canary'],
+  LIS:['LPPT','Lisboa','Europe/Lisbon'], OPO:['LPPR','Oporto','Europe/Lisbon'], FCO:['LIRF','Roma Fiumicino','Europe/Rome'], MXP:['LIMC','Milán Malpensa','Europe/Rome'],
+  CDG:['LFPG','París CDG','Europe/Paris'], ORY:['LFPO','París Orly','Europe/Paris'], AMS:['EHAM','Ámsterdam','Europe/Amsterdam'], BRU:['EBBR','Bruselas','Europe/Brussels'],
+  LHR:['EGLL','Londres Heathrow','Europe/London'], LGW:['EGKK','Londres Gatwick','Europe/London'], FRA:['EDDF','Fráncfort','Europe/Berlin'], MUC:['EDDM','Múnich','Europe/Berlin'],
+  ZRH:['LSZH','Zúrich','Europe/Zurich'], IST:['LTFM','Estambul','Europe/Istanbul'], TLV:['LLBG','Tel Aviv','Asia/Jerusalem'], MLA:['LMML','Malta','Europe/Malta'],
+  JFK:['KJFK','Nueva York JFK','America/New_York'], MIA:['KMIA','Miami','America/New_York'], BOS:['KBOS','Boston','America/New_York'], ORD:['KORD','Chicago','America/Chicago'],
+  CUN:['MMUN','Cancún','America/Cancun'], MEX:['MMMX','Ciudad de México','America/Mexico_City'], PTY:['MPTO','Panamá','America/Panama'],
+  SDQ:['MDSD','Santo Domingo','America/Santo_Domingo'], PUJ:['MDPC','Punta Cana','America/Santo_Domingo'], HAV:['MUHA','La Habana','America/Havana'],
+  SJU:['TJSJ','San Juan','America/Puerto_Rico'], CCS:['SVMI','Caracas','America/Caracas'], BOG:['SKBO','Bogotá','America/Bogota'], MDE:['SKRG','Medellín','America/Bogota'],
+  UIO:['SEQM','Quito','America/Guayaquil'], GYE:['SEGU','Guayaquil','America/Guayaquil'], LIM:['SPJC','Lima','America/Lima'], SCL:['SCEL','Santiago de Chile','America/Santiago'],
+  EZE:['SAEZ','Buenos Aires Ezeiza','America/Argentina/Buenos_Aires'], COR:['SACO','Córdoba','America/Argentina/Cordoba'], ASU:['SGAS','Asunción','America/Asuncion'],
+  MVD:['SUMU','Montevideo','America/Montevideo'], GRU:['SBGR','São Paulo','America/Sao_Paulo'], GIG:['SBGL','Río de Janeiro','America/Sao_Paulo'],
+  SSA:['SBSV','Salvador','America/Bahia'], REC:['SBRF','Recife','America/Recife'], FOR:['SBFZ','Fortaleza','America/Fortaleza'], POA:['SBPA','Porto Alegre','America/Sao_Paulo'],
+  VCP:['SBKP','Campinas','America/Sao_Paulo'], VVI:['SLVR','Santa Cruz','America/La_Paz'], SAL:['MSLP','San Salvador','America/El_Salvador'],
+  GUA:['MGGT','Guatemala','America/Guatemala'], SJO:['MROC','San José','America/Costa_Rica'], TGU:['MHTG','Tegucigalpa','America/Tegucigalpa'],
+  MGA:['MNMG','Managua','America/Managua'], SID:['GVAC','Sal','Atlantic/Cape_Verde'], BGI:['TBPB','Barbados','America/Barbados']
+};
+let f2Db = null, f2DbLoading = false;
+function f2LoadDb(){
+  if(f2Db || f2DbLoading) return;
+  f2DbLoading = true;
+  // misma base que el mapa (se guarda en el iPad la primera vez que se descarga)
+  loadAirportCoords().then(db=>{
+    const byIata = {};
+    Object.values(db).forEach(a=>{ if(a.iata && a.tz) byIata[a.iata.toUpperCase()] = [a.icao, a.name, a.tz]; });
+    f2Db = {byIata, byIcao: db};
+    const dl = document.getElementById('f2AptList');
+    if(dl) dl.innerHTML = Object.keys(F2_AIRPORTS).map(k=>`<option value="${k}">${F2_AIRPORTS[k][1]}</option>`).join('');
+    calcFtl2();
+  }).catch(()=>{}).finally(()=>{ f2DbLoading = false; });
+}
+// "MAD", "LEMD" -> {iata, icao, name, tz}
+function f2Apt(code){
+  code = String(code||'').trim().toUpperCase();
+  if(!code) return null;
+  if(F2_AIRPORTS[code]){ const a = F2_AIRPORTS[code]; return {iata:code, icao:a[0], name:a[1], tz:a[2]}; }
+  for(const k in F2_AIRPORTS) if(F2_AIRPORTS[k][0]===code) return {iata:k, icao:code, name:F2_AIRPORTS[k][1], tz:F2_AIRPORTS[k][2]};
+  if(f2Db){
+    if(code.length===3 && f2Db.byIata[code]){ const a = f2Db.byIata[code]; return {iata:code, icao:a[0], name:a[1], tz:a[2]}; }
+    const a = f2Db.byIcao[code]; if(a && a.tz) return {iata:a.iata||'', icao:code, name:a.name, tz:a.tz};
   }
+  return null;
+}
+// desfase (min) de una zona horaria en un instante, con su horario de verano
+function f2Off(tz, ms){
+  try{
+    const p = {}; new Intl.DateTimeFormat('en-US',{timeZone:tz, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'})
+      .formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);
+    const asUtc = Date.UTC(+p.year, +p.month-1, +p.day, +p.hour, +p.minute);
+    return Math.round((asUtc - Math.floor(ms/60000)*60000)/60000);
+  }catch(e){ return 0; }
+}
+function f2IsDst(tz, ms){ const y = new Date(ms).getUTCFullYear(); const a = f2Off(tz, Date.UTC(y,0,15)), b = f2Off(tz, Date.UTC(y,6,15)); return a!==b && f2Off(tz, ms)===Math.max(a,b); }
+function f2TzLabel(apt, ms){
+  if(!apt) return '<span style="color:var(--danger)">?</span>';
+  const o = f2Off(apt.tz, ms||Date.now());
+  const s = (o>=0?'+':'−') + Math.floor(Math.abs(o)/60) + (Math.abs(o)%60 ? ':'+String(Math.abs(o)%60).padStart(2,'0') : '');
+  return `UTC ${s} ${f2IsDst(apt.tz, ms||Date.now()) ? '☀️' : ''} · ${apt.iata||apt.icao}`;
+}
+function f2Dt(dId, tId){
+  const d = (document.getElementById(dId)||{}).value, t = hhmmToMin(normTimeStr((document.getElementById(tId)||{}).value||''));
+  if(!d || t==null) return null;
+  const [y,m,dd] = d.split('-').map(Number);
+  return Date.UTC(y, m-1, dd) + t*60000;
+}
+function f2Hm(min){ if(min==null||isNaN(min)) return '--:--'; const s = min<0?'−':''; min = Math.abs(Math.round(min)); return s+String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0'); }
+function f2Utc(ms){ const d = new Date(ms); return `${String(d.getUTCDate()).padStart(2,'0')}.${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')} UTC`; }
+function f2Lt(ms, apt){ if(!apt) return ''; const d = new Date(ms + f2Off(apt.tz, ms)*60000); return `${String(d.getUTCDate()).padStart(2,'0')}.${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')} LT ${apt.iata||apt.icao}`; }
+function f2LocalMin(ms, tz){ const d = new Date(ms + f2Off(tz, ms)*60000); return d.getUTCHours()*60 + d.getUTCMinutes(); }
+// minutos de un intervalo [a,b] que caen en una franja diaria local [h1,h2) (minutos del día)
+function f2InBand(a, b, tz, h1, h2){
+  let tot = 0;
+  for(let t=a; t<b; t+=60000){ const m = f2LocalMin(t, tz); if(h1<h2 ? (m>=h1 && m<h2) : (m>=h1 || m<h2)) tot++; }
+  return tot;
+}
+function f2Row(label, value, cls, info){ return `<div class="f2-row f2-res"><label>${label}${info?` <i class="f2-i" onclick="f2Info('${info}')">ⓘ</i>`:''}</label><div class="f2-val ${cls||''}">${value}</div></div>`; }
+function f2Show(id, on){ const e = document.getElementById(id); if(e) e.style.display = on ? '' : 'none'; }
 
-  const reportMin = hhmmToMin(reportStr);
-  const basicHM = acclim==='X' ? lookupUnknownFDP(sectors) : lookupBasicFDP(reportMin, sectors);
-
-  if(basicHM){
-    basicResEl.textContent = basicHM;
-    basicBadge.textContent = 'Calculado';
-    basicBadge.className = 'badge ok';
-  } else {
-    basicResEl.textContent = '--:--';
-    basicBadge.textContent = 'Fuera de tabla';
-    basicBadge.className = 'badge err';
-  }
-  if(!basicHM) return;
-
-  if(mode==='ext') calcFtlExtension(reportMin, sectors, basicHM);
-  else if(mode==='split') calcFtlSplitDuty(basicHM);
-  else if(mode==='rest') calcFtlInFlightRest();
+function f2FromStd(){
+  const std = hhmmToMin(normTimeStr(document.getElementById('f2Std').value||''));
+  if(std==null) return;
+  const apt = f2Apt(document.getElementById('f2RepApt').value);
+  const pre = apt && apt.iata==='MAD' ? 90 : 75;   // 7.1.6.1 (c): B787 90 min en MAD, 75 min fuera
+  let rep = std - pre, dayShift = 0;
+  if(rep<0){ rep += 1440; dayShift = -1; }
+  const dEl = document.getElementById('f2RepD');
+  if(!dEl.value){ const n = new Date(); dEl.value = n.toISOString().slice(0,10); }
+  if(dayShift){ const d = new Date(dEl.value+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()-1); dEl.value = d.toISOString().slice(0,10); }
+  document.getElementById('f2RepT').value = minToHHMM(rep);
+  saveToolInputs(); calcFtl2();
 }
 
-function calcFtlExtension(reportMin, sectors, basicHM){
-  const basicMin = hhmmToMin(basicHM);
-  const encroach = wOCLEncroachmentMinutes(reportMin, basicMin);
-  const maxSect = extensionMaxSectors(encroach);
-  document.getElementById('ftlWoclNote').textContent = encroach>0
-    ? `El FDP básico solapa la WOCL (02:00–05:59) ${Math.round(encroach)} min → máx. ${maxSect} sectores con extensión.`
-    : `El FDP básico no solapa la WOCL → máx. ${maxSect} sectores con extensión.`;
-
-  const extResEl = document.getElementById('ftlExtResult');
-  const extBadge = document.getElementById('ftlExtBadge');
-  if(sectors>maxSect){
-    extResEl.textContent = '--:--';
-    extBadge.textContent = `No aplica (máx ${maxSect} sectores)`;
-    extBadge.className = 'badge err';
-    return;
-  }
-  const extHM = lookupExtFDP(reportMin, sectors);
-  if(extHM){
-    extResEl.textContent = extHM;
-    extBadge.textContent = 'Calculado';
-    extBadge.className = 'badge ok';
-  } else {
-    extResEl.textContent = '--:--';
-    extBadge.textContent = 'No permitido a esta hora';
-    extBadge.className = 'badge err';
-  }
+const F2_INFO = {
+  rep:'<b>7.1.6.1 Hora de presentación.</b> B787: 75 min antes del STD, 90 min en MAD (incluyen 10 min de autoestudio o briefing especial). B737: 60 min (70 en MAD).',
+  acc:'<b>7.1.2 (1) Aclimatación — Cuadro 1.</b> Diferencia horaria entre la hora de referencia y el lugar de la siguiente actividad, y tiempo desde la presentación en la hora de referencia: &lt;4 h → B hasta 48 h, luego D · ≤6 h → B &lt;48 h, X 48–72 h, luego D · ≤9 h → B &lt;48, X hasta 96 h, luego D · ≤12 h → B &lt;48, X hasta 120 h, luego D. B = aclimatado a la zona de salida; D = a la del lugar de la siguiente actividad; X = desconocido (tabla de 7.1.6.2 punto 3).',
+  del:'<b>7.1.6.4 Presentación retrasada.</b> Retraso &lt; 4 h: FDP máx. según la presentación original, empieza a contar en la retrasada. Retraso ≥ 4 h: el más restrictivo entre original y retrasada. Segundo aviso: el FDP empieza 1 h después del 2º aviso o en la retrasada original si es antes. Retraso ≥ 10 h sin más molestias: cuenta como descanso. Aviso mínimo 45 min en base / 30 min fuera; máximo 90 min antes (salvo SMS).',
+  ifr:'<b>7.2.1.3.1 Descanso en vuelo (tripulación de vuelo).</b> Máx. 3 sectores. 1 piloto adicional: hasta 16 h con litera clase 1. 2 pilotos adicionales: hasta 17 h. +1 h si hay un sector de más de 9 h de vuelo continuo y máx. 2 sectores. Descanso mínimo 90 min consecutivos por piloto y 2 h para los que aterrizan. Descanso en destino ≥ actividad anterior o 14 h. Discreción +3 h con tripulación aumentada (7.2.2).',
+  split:'<b>7.2.1.2 Actividad partida.</b> Pausa en tierra mínima de 3 h consecutivas, sin contar pre/post-vuelo ni traslados (mínimo 30 min). El FDP máximo de 7.1.6.2 aumenta hasta el 50 % de la pausa. Alojamiento adecuado siempre. No se combina con descanso en vuelo ni sigue a un descanso reducido. La pausa cuenta entera como FDP.',
+  ext:'<b>7.2.1.1 Extensión sin descanso en vuelo.</b> +1 h como máximo 2 veces en 7 días consecutivos, planificada. Sectores: 5 sin invadir la WOCL, 4 si la invade ≤ 2 h, 2 si la invade &gt; 2 h. Descansos pre y post-vuelo +2 h, o post-vuelo +4 h. No se combina con descanso en vuelo ni actividad partida. Tabla propia según la hora de inicio.',
+  sby:'<b>7.1.7 Imaginaria.</b> Máx. 16 h. 25 % cuenta como actividad. Si acaba en las primeras 6 h, el FDP cuenta desde la presentación; si acaba después, el FDP máx. se reduce en lo que pase de 6 h (8 h con descanso en vuelo o actividad partida). Si empieza entre 23:00 y 07:00, ese tramo no cuenta hasta la llamada. Imaginaria + FDP no se programa por encima de 18 h despierto.',
+  disc:'<b>7.2.2 Discreción del comandante.</b> FDP máx. +2 h (+3 h con tripulación aumentada). Si en el último sector se supera tras el despegue, se puede continuar a destino o alternativo. El descanso siguiente puede reducirse pero nunca por debajo de 10 h. Informe a la compañía; si supera 1 h, a AESA en 28 días.',
+  rec:'<b>7.1.9.3 Descanso de recuperación.</b> 36 h que incluyan 2 noches locales (8 h entre 22:00 y 08:00), con no más de 168 h entre el final de uno y el comienzo del siguiente. Dos veces al mes, 2 días locales. Si entre dos descansos de recuperación hay 4 o más actividades de madrugada, fin tarde o nocturnas, el segundo pasa a 60 h (7.1.9.5). Acumulados (7.1.8): actividad 60 h/7 días, 110 h/14 días, 190 h/28 días, 2000 h/año natural; vuelo 100 h/28 días, 900 h/año natural, 1000 h/12 meses. La imaginaria cuenta al 25 %.',
+  rest:'<b>7.1.9 Descanso.</b> En base: ≥ actividad anterior o 12 h. Fuera: ≥ actividad anterior o 10 h, con 8 h de sueño; si el traslado al alojamiento pasa de 30 min, se suma el doble del exceso. Tras un FDP con diferencia horaria ≥ 4 h (fuera de base) o con descanso en vuelo: ≥ actividad anterior o 14 h. Actividad post-vuelo mínima en Air Europa: 30 min (7.1.5).',
+  disr:'<b>7.1.2 (8)(9) Horarios irregulares.</b> Madrugada: la actividad empieza entre 05:00 y 06:59. Fin tarde: termina entre 00:00 y 01:59. Nocturna: invade 02:00–04:59 (hora a la que estás aclimatado). En base, pasar de fin tarde/nocturna a madrugada exige 1 noche local en medio. 4 o más entre dos descansos de recuperación: el segundo pasa a 60 h (7.1.9.5).'
+};
+function f2Info(k){
+  const b = document.getElementById('f2InfoBox');
+  if(b.dataset.k===k && b.style.display!=='none'){ b.style.display='none'; return; }
+  b.dataset.k = k; b.innerHTML = F2_INFO[k] + '<div class="f2-info-close" onclick="this.parentNode.style.display=\'none\'">Cerrar</div>'; b.style.display = '';
 }
 
-// 7.2.1.2 — Split duty: FDP básico + hasta el 50% del descanso parcial en tierra (mínimo 3h para ser válido)
-function calcFtlSplitDuty(basicHM){
-  const resEl = document.getElementById('ftlSplitResult');
-  const badge = document.getElementById('ftlSplitBadge');
-  const breakMin = hhmmToMin(document.getElementById('ftlSplitBreak').value);
-  if(breakMin==null){
-    resEl.textContent='--:--'; badge.textContent='Pendiente'; badge.className='badge pending';
-    return;
+function calcFtl2(){
+  const g = id=>document.getElementById(id);
+  const on = id=>g(id) && g(id).checked;
+  f2Show('f2SbyBlk', on('f2Sby')); f2Show('f2AccBlk', g('f2Acc').value==='calc'); f2RenderLog(); f2Show('f2DelBlk', on('f2Del'));
+  f2Show('f2IfrBlk', on('f2Ifr')); f2Show('f2SplitBlk', on('f2Split')); f2Show('f2ExtBlk', on('f2Ext')); f2Show('f2PostBlk', on('f2Post'));
+  g('f2BlkT').style.display = on('f2Blk') ? '' : 'none';
+  g('f2TravMin').style.display = on('f2Trav') ? '' : 'none';
+  const dl = g('f2AptList'); if(dl && !dl.options.length) dl.innerHTML = Object.keys(F2_AIRPORTS).map(k=>`<option value="${k}">${F2_AIRPORTS[k][1]}</option>`).join('');
+  const warn = [], out = {latest:'', fdp:'', duty:'', rest:'', rec:'', cum:''};
+  f2Last = null;
+  const render = ()=>{
+    g('f2OutLatest').innerHTML = out.latest; g('f2OutFdp').innerHTML = out.fdp; g('f2OutDuty').innerHTML = out.duty; g('f2OutRest').innerHTML = out.rest; g('f2OutRec').innerHTML = out.rec; g('f2OutCum').innerHTML = out.cum;
+    g('f2Warn').innerHTML = warn.map(w=>`<div class="f2-warn ${w[0]}">${w[1]}</div>`).join('');
+  };
+  const base = f2Apt(g('f2Base').value), rep = f2Apt(g('f2RepApt').value);
+  const R = f2Dt('f2RepD','f2RepT');
+  g('f2BaseTz').innerHTML = f2TzLabel(base, R); g('f2RepTz').innerHTML = f2TzLabel(rep, R);
+  const endApt = f2Apt(g('f2EndApt').value) || null;
+  g('f2EndTz').innerHTML = g('f2EndApt').value ? f2TzLabel(endApt, R) : '';
+  if(!f2Db && ((g('f2RepApt').value && !rep) || (g('f2EndApt').value && !endApt) || (g('f2AccApt').value && !f2Apt(g('f2AccApt').value)))) f2LoadDb();
+  if(!rep || !base){ warn.push(['err','Aeropuerto no encontrado. Usa el código IATA (MAD) u OACI (LEMD); la primera vez, con internet, se descarga la base completa de aeropuertos.']); return render(); }
+  if(R==null){ warn.push(['info','Introduce la fecha y hora de presentación (UTC), o el STD y pulsa Calcular.']); return render(); }
+  let sectors = parseInt(g('f2Sec').value)||2;
+
+  // --- aclimatación y hora de referencia ---
+  let accState = 'D', refTz = rep.tz;
+  if(g('f2Acc').value==='auto'){
+    const a = f2AccAuto(R, rep.tz, base.tz);
+    accState = a.state; if(a.refTz) refTz = a.refTz;
+    warn.push(['info', a.text]);
   }
-  if(breakMin<180){
-    resEl.textContent='--:--';
-    badge.textContent='Descanso parcial <3h — no válido';
-    badge.className='badge err';
-    return;
+  else if(g('f2Acc').value==='x') accState = 'X';
+  else if(g('f2Acc').value==='calc'){
+    const accApt = f2Apt(g('f2AccApt').value), A = f2Dt('f2AccD','f2AccT');
+    if(!accApt || A==null){ warn.push(['info','Para calcular la aclimatación indica el aeropuerto donde estabas aclimatado y la hora de presentación allí.']); }
+    else {
+      const diffH = Math.abs(f2Off(accApt.tz, R) - f2Off(rep.tz, R))/60, elH = (R - A)/3600000;
+      const col = elH<48 ? 0 : elH<72 ? 1 : elH<96 ? 2 : elH<120 ? 3 : 4;
+      const T = [['B','D','D','D','D'],['B','X','D','D','D'],['B','X','X','D','D'],['B','X','X','X','D']];
+      const row = diffH<4 ? 0 : diffH<=6 ? 1 : diffH<=9 ? 2 : 3;
+      accState = diffH>12 ? 'X' : T[row][col];
+      if(accState==='B') refTz = accApt.tz;
+      warn.push(['info',`Aclimatación (Cuadro 1): diferencia ${diffH.toFixed(1).replace('.',',')} h, ${Math.floor(elH)} h desde la presentación en ${accApt.iata||accApt.icao} → <b>${accState}</b>${accState==='B'?' (hora de referencia: '+(accApt.iata||accApt.icao)+')':accState==='D'?' (hora de referencia: '+(rep.iata||rep.icao)+')':' (estado desconocido)'}.`]);
+    }
   }
-  const basicMin = hhmmToMin(basicHM);
-  const extra = Math.floor(breakMin*0.5);
-  const total = basicMin+extra;
-  resEl.textContent = minToHHMM(total);
-  badge.textContent = `Calculado (+${minToHHMM(extra)})`;
-  badge.className = 'badge ok';
+
+  // --- presentación retrasada: hora que manda para la tabla y comienzo del FDP ---
+  let fdpStart = R, tableTimes = [R];
+  if(on('f2Del')){
+    const O = f2Dt('f2DelOD','f2DelOT'), N2 = f2Dt('f2Del2D','f2Del2T');
+    if(O==null) warn.push(['info','Presentación retrasada: falta la hora original.']);
+    else {
+      const delay = R - O;
+      if(delay >= 10*3600000) { warn.push(['info','Retraso de 10 h o más: si no te molestan, cuenta como descanso (7.1.6.4 e). Se calcula como una presentación normal.']); }
+      else if(delay < 4*3600000) tableTimes = [O];
+      else tableTimes = [O, R];
+      if(N2!=null) fdpStart = Math.min(R, N2 + 3600000);
+      warn.push(['info',`Retraso de ${f2Hm(delay/60000)} h: FDP máx. según ${delay<4*3600000?'la presentación original':'la más restrictiva (original o retrasada)'}; el FDP empieza ${N2!=null?'1 h después del 2º aviso o en la retrasada si es antes':'en la presentación retrasada'}.`]);
+    }
+  }
+
+  // --- FDP máximo básico (7.1.6.2) ---
+  const basicAt = ms=>{
+    if(accState==='X') return sectors>8 ? null : hhmmToMin(lookupUnknownFDP(sectors));
+    return hhmmToMin(lookupBasicFDP(f2LocalMin(ms, refTz), sectors));
+  };
+  const basics = tableTimes.map(basicAt).filter(v=>v!=null);
+  let basic = basics.length ? Math.min(...basics) : null;
+  if(basic==null){ warn.push(['err','Con estado de aclimatación desconocido el máximo es de 8 sectores.']); return render(); }
+  let max = basic, mode = 'Básico', augmented = false;
+  const nIfr = on('f2Ifr'), nSplit = on('f2Split'), nExt = on('f2Ext');
+  if([nIfr,nSplit,nExt].filter(Boolean).length>1) warn.push(['err','Descanso en vuelo, actividad partida y extensión no se pueden combinar en la misma actividad (7.2.1.1 pto. 4, 7.2.1.2). Se aplica solo la primera.']);
+  const refStartMin = f2LocalMin(tableTimes[0], refTz);
+  if(nIfr){
+    if(sectors>3) warn.push(['err','Descanso en vuelo: máximo 3 sectores (7.2.1.3).']);
+    else if(on('f2IfrNo')) warn.push(['warn','Descanso en vuelo mínimo no logrado (90 min por piloto, 2 h para los que aterrizan): no hay extensión, se aplica el FDP básico.']);
+    else {
+      const pil = parseInt(g('f2IfrPil').value)||3;
+      max = (pil>=4 ? 17 : 16)*60 + (on('f2Ifr9') && sectors<=2 ? 60 : 0);
+      if(on('f2Ifr9') && sectors>2) warn.push(['warn','El +1 h por sector de más de 9 h solo vale con 2 sectores como máximo.']);
+      mode = `Descanso en vuelo · ${pil} pilotos · clase 1`; augmented = true;
+    }
+  } else if(nSplit){
+    const brk = hhmmToMin(normTimeStr(g('f2SplitBrk').value||''));
+    if(brk==null) warn.push(['info','Actividad partida: indica la duración de la pausa en tierra.']);
+    else if(brk<180) warn.push(['err','Actividad partida: la pausa debe ser de 3 h consecutivas como mínimo.']);
+    else { max = basic + Math.floor(brk/2); mode = `Actividad partida · +${f2Hm(Math.floor(brk/2))}`; }
+  } else if(nExt){
+    if(f2Log().length) g('f2ExtPrev').value = String(Math.min(2, f2Log().filter(e=>e.ext && e.rep<R && e.rep>=R-7*86400000).length));
+    const prev = parseInt(g('f2ExtPrev').value)||0;
+    const ext = accState==='X' ? null : hhmmToMin(lookupExtFDP(refStartMin, sectors));
+    if(accState==='X') warn.push(['err','Extensión de 1 h: solo para tripulantes aclimatados.']);
+    else if(prev>=2) warn.push(['err','Extensión no permitida: ya se han usado 2 en los 7 días consecutivos anteriores.']);
+    else if(sectors>5 || ext==null) warn.push(['err','Extensión no permitida para esta hora de inicio y número de sectores (tabla 7.2.1.1).']);
+    else {
+      const enc = f2InBand(fdpStart, fdpStart + ext*60000, refTz, 120, 360);
+      const maxSec = enc<=0 ? 5 : enc<=120 ? 4 : 2;
+      if(sectors>maxSec) warn.push(['err',`Extensión no permitida: invade la WOCL ${f2Hm(enc)} h, el máximo es de ${maxSec} sectores.`]);
+      else { max = ext; mode = 'Extensión de 1 h'; warn.push(['info','Con extensión: descansos pre y post-vuelo +2 h, o post-vuelo +4 h (7.2.1.1).']); }
+    }
+  }
+
+  // --- imaginaria (7.1.7) ---
+  if(on('f2Sby')){
+    const S = f2Dt('f2SbyD','f2SbyT'), C = f2Dt('f2CallD','f2CallT');
+    if(S==null) warn.push(['info','Imaginaria: falta la hora de inicio.']);
+    else if(S<R){
+      const dur = R - S;
+      let counted = dur/60000;
+      const sMin = f2LocalMin(S, refTz);
+      if(sMin>=23*60 || sMin<7*60){ counted -= f2InBand(S, Math.min(C!=null?C:R, R), refTz, 23*60, 7*60); }
+      const thr = (augmented || nSplit) ? 480 : 360;
+      const red = Math.max(0, Math.round(counted - thr));
+      if(red>0){ max -= red; warn.push(['warn',`Imaginaria: el FDP máximo se reduce ${f2Hm(red)} h (la imaginaria pasa de ${thr/60} h).`]); }
+      if(dur > 16*3600000) warn.push(['err',`Imaginaria de ${f2Hm(dur/60000)} h: el máximo es 16 h.`]);
+      const awake = dur/60000 + max;
+      if(awake > 18*60) warn.push(['warn',`Imaginaria + FDP máximo = ${f2Hm(awake)} h: Air Europa no programa más de 18 h despierto (7.1.7 (2)).`]);
+      warn.push(['info',`El 25 % de la imaginaria (${f2Hm(dur/60000/4)} h) cuenta como actividad para los acumulados.`]);
+    }
+  }
+  // actividad nocturna: máx. 4 sectores (7.1.6.2 pto. 2)
+  if(sectors>4 && f2InBand(fdpStart, fdpStart + max*60000, refTz, 120, 300) > 0) warn.push(['err','Actividad nocturna: máximo 4 sectores (7.1.6.2 pto. 2).']);
+
+  const disc = max + (augmented ? 180 : 120);
+  const latestOn = fdpStart + max*60000, latestDisc = fdpStart + disc*60000;
+  const blk = on('f2Blk') ? hhmmToMin(normTimeStr(g('f2BlkT').value||'')) : null;
+  out.latest = f2Row('Último calzos · FDP máx.', `${f2Utc(latestOn)}<br><small>${f2Lt(latestOn, endApt||rep)}</small>`, 'f2-big') +
+    f2Row('Último calzos · discreción', `${f2Utc(latestDisc)}<br><small>${f2Lt(latestDisc, endApt||rep)}</small>`, 'f2-big', 'disc') +
+    (blk!=null ? f2Row('Último off-block', `${f2Utc(latestOn - blk*60000)} · disc. ${f2Utc(latestDisc - blk*60000)}`) : '');
+
+  // --- FDP real ---
+  const onBlk = f2Dt('f2OnD','f2OnT');
+  const actual = onBlk!=null ? (onBlk - fdpStart)/60000 : null;
+  let fdpCls = '';
+  if(actual!=null){
+    if(actual > disc){ fdpCls = 'f2-bad'; warn.push(['err',`FDP real ${f2Hm(actual)} h: supera incluso la discreción del comandante (${f2Hm(disc)} h).`]); }
+    else if(actual > max){ fdpCls = 'f2-warnv'; warn.push(['warn',`FDP real ${f2Hm(actual)} h: usa ${f2Hm(actual-max)} h de discreción del comandante. Informe a la compañía${actual-max>60?' (y a AESA, más de 1 h)':''}.`]); }
+  }
+  out.fdp = f2Row('Modo', mode) +
+    f2Row('FDP', `${actual!=null?`<b class="${fdpCls}">Real ${f2Hm(actual)} h</b> · `:''}Máx. ${f2Hm(max)} h · Disc. ${f2Hm(disc)} h`, 'f2-big', 'disc') +
+    f2Row('Aclimatación', accState==='X' ? 'Desconocida (X)' : accState==='B' ? 'B · zona de salida' : 'Aclimatado');
+
+  // --- actividad (7.1.5): post-vuelo mínimo 30 min ---
+  const fdpEnd = onBlk!=null ? onBlk : latestOn;
+  const postEnd = on('f2Post') ? f2Dt('f2PostD','f2PostT') : null;
+  const dutyEnd = postEnd!=null && postEnd>fdpEnd ? postEnd : fdpEnd + 30*60000;
+  const dutyLen = (dutyEnd - R)/60000;
+  out.duty = f2Row('Fin de la actividad', `${f2Utc(dutyEnd)}${onBlk==null?' <small>(con el último calzos)</small>':''}<br><small>${f2Lt(dutyEnd, endApt||rep)}</small>`) +
+    f2Row('Tiempo de actividad', `<b>${f2Hm(dutyLen)} h</b>`, 'f2-big');
+
+  // --- descanso (7.1.9) ---
+  const restApt = endApt || rep;
+  const atBase = restApt && base && restApt.icao===base.icao;
+  const tzDiff = Math.abs(f2Off(refTz, dutyEnd) - f2Off(restApt.tz, dutyEnd))/60;
+  let minRest = Math.max(dutyLen, (atBase ? 12 : 10)*60), why = atBase ? 'en base: actividad o 12 h' : 'fuera de base: actividad o 10 h';
+  if(!atBase && tzDiff>=4){ minRest = Math.max(minRest, dutyLen, 14*60); why = `diferencia horaria ${tzDiff.toFixed(0)} h: actividad o 14 h`; }
+  if(augmented){ minRest = Math.max(minRest, dutyLen, 14*60); why = 'tras descanso en vuelo: actividad o 14 h'; }
+  if(mode==='Extensión de 1 h'){ minRest += 240; why += ' · +4 h por la extensión'; }
+  const trav = on('f2Trav') ? parseInt(g('f2TravMin').value)||0 : 0;
+  if(!atBase && trav>30){ minRest += 2*(trav-30); why += ` · +${2*(trav-30)} min de traslado`; }
+  // horario irregular (hora a la que estás aclimatado)
+  const types = [];
+  const sm = f2LocalMin(R, refTz), em = f2LocalMin(dutyEnd, refTz);
+  if(sm>=300 && sm<420) types.push('Madrugada');
+  if(em>=0 && em<120 && dutyLen<24*60) types.push('Fin tarde');
+  if(f2InBand(R, dutyEnd, refTz, 120, 300)>0) types.push('Nocturna');
+  let next = dutyEnd + minRest*60000; const nextDisc = dutyEnd + 10*3600000;
+  // --- fase 2: registro ---
+  const fltMin = hhmmToMin(normTimeStr(g('f2Flt').value||'')) ?? blk;
+  const sbyS = on('f2Sby') ? f2Dt('f2SbyD','f2SbyT') : null;
+  f2Last = {type:'fdp', rep:R, fdpStart, fdpEnd:onBlk, dutyEnd, real:onBlk!=null, block:fltMin||0, repIcao:rep.icao, repIata:rep.iata, repTz:rep.tz,
+    endIcao:restApt.icao, endIata:restApt.iata, endTz:restApt.tz, ext:mode==='Extensión de 1 h', aug:augmented, types:types.slice(), sectors,
+    sbyS: sbyS!=null && sbyS<R ? sbyS : null, mode, nextMs:null, refTz};
+  const log = f2Log().filter(e=>e.rep!==R);
+  const prevE = log.filter(e=>e.rep<R).sort((a,b)=>b.rep-a.rep)[0];
+  if(prevE && prevE.nextMs && R < prevE.nextMs) warn.push(['err',`Descanso insuficiente desde la actividad anterior (${prevE.repIata||prevE.repIcao}–${prevE.endIata||prevE.endIcao}): presentación mínima ${f2Utc(prevE.nextMs)}.`]);
+  // tarde/nocturna -> madrugada en base: 1 noche local (7.1.9.5 a)
+  if(prevE && types.includes('Madrugada') && rep.icao===base.icao && (prevE.types||[]).some(t=>t!=='Madrugada') && !f2Nights(prevE.dutyEnd, R, base.tz).length)
+    warn.push(['err','De fin tarde/nocturna a madrugada en base: el descanso debe incluir 1 noche local (7.1.9.5 a).']);
+  // noches locales en base tras rotación con diferencia horaria (7.1.9.4 c i)
+  let nightsTxt = '';
+  if(atBase){
+    const all = log.filter(e=>e.rep<R).sort((a,b)=>a.rep-b.rep);
+    let i = all.length-1, start = R, maxD = 0;
+    const dOf = (tz, ms)=>Math.abs(f2Off(tz, ms) - f2Off(base.tz, ms))/60;
+    while(i>=0){
+      const e = all[i];
+      if(e.endIcao===base.icao) break;
+      maxD = Math.max(maxD, dOf(e.endTz, e.dutyEnd), dOf(e.repTz, e.rep)); start = e.rep; i--;
+    }
+    maxD = Math.max(maxD, dOf(rep.tz, R));
+    if(maxD>=4){
+      const elH = (dutyEnd - start)/3600000;
+      const row = maxD<=6 ? '6' : maxD<=9 ? '9' : '12', col = elH<48 ? '48' : elH<72 ? '72' : elH<96 ? '96' : '999';
+      const n = REST_TZ_TABLE[row][col];
+      const nts = f2Nights(dutyEnd, dutyEnd + 6*86400000, base.tz);
+      const done = nts[n-1];
+      nightsTxt = `${n} noches locales en base (diferencia máx. ${Math.round(maxD)} h, ${Math.floor(elH)} h de rotación)`;
+      if(done && done > next){ next = done; }
+    }
+  }
+  // descanso semanal de recuperación (7.1.9.3 / 7.1.9.5)
+  out.rec = f2RecoveryHtml(log, R, dutyEnd, types, g, warn);
+  out.cum = f2CumHtml(log.concat([f2Last]), dutyEnd, warn);
+  f2Last.minRest = minRest; f2Last.nextMs = next;
+  out.rest = f2Row('Horario irregular', types.length ? types.join(' · ') : 'No', types.length?'f2-warnv':'', 'disr') +
+    f2Row('Descanso mínimo', `<b>${f2Hm(minRest)} h</b><br><small>${why}</small>`, 'f2-big', 'rest') +
+    (nightsTxt ? f2Row('Diferencia horaria', nightsTxt, 'f2-warnv', 'rest') : '') +
+    f2Row('Próxima presentación', `${f2Lt(next, restApt)}<br><small>${f2Utc(next)}</small>`, 'f2-big') +
+    f2Row('Con descanso reducido por discreción', `${f2Lt(nextDisc, restApt)} <small>(mín. 10 h)</small>`, '', 'disc');
+  if(atBase && types.some(t=>t!=='Madrugada')) warn.push(['info','En base: si la siguiente actividad es de madrugada, el descanso debe incluir 1 noche local (22:00–08:00) (7.1.9.5 a).']);
+  render();
 }
-
-// 7.2.1.3 — In-flight rest for augmented flight crew (Air Europa rest facility classes by fleet)
-function calcFtlInFlightRest(){
-  const resEl = document.getElementById('ftlRestResult');
-  const badge = document.getElementById('ftlRestBadge');
-  const fleet = document.getElementById('ftlRestFleet').value;
-  const crew = document.getElementById('ftlRestCrew').value;
-  const longSector = document.getElementById('ftlRestLongSector').checked;
-  const sectors = parseInt(document.getElementById('ftlSectors').value)||1;
-
-  if(fleet==='b737'){
-    resEl.textContent='--:--';
-    badge.textContent='B737: sin instalación de descanso en vuelo';
-    badge.className='badge err';
-    return;
+// ================= FTL fase 2: registro, acumulados, aclimatación automática y recuperación =================
+const F2_LOG_KEY = 'flightbrief_ftl_log';
+let f2Last = null;
+function f2Log(){ try{ return JSON.parse(localStorage.getItem(F2_LOG_KEY)||'[]'); }catch(e){ return []; } }
+function f2SetLog(l){ l.sort((a,b)=>a.rep-b.rep); try{ localStorage.setItem(F2_LOG_KEY, JSON.stringify(l)); }catch(e){} }
+// noches locales (8 h dentro de 22:00–08:00) completas en [a,b]; devuelve la hora (ms) en que se completa cada una
+function f2Nights(a, b, tz){
+  const res = [];
+  for(let t = a - 86400000; t < b + 86400000; t += 86400000){
+    const d = new Date(t + f2Off(tz, t)*60000);
+    const w0 = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 22, 0) - f2Off(tz, t)*60000;
+    const s = Math.max(a, w0), e = Math.min(b, w0 + 10*3600000);
+    if(e - s >= 8*3600000) res.push(s + 8*3600000);
   }
-  if(sectors>3){
-    resEl.textContent='--:--';
-    badge.textContent='No aplica (máx. 3 sectores con descanso en vuelo)';
-    badge.className='badge err';
-    return;
-  }
-  let totalMin = crew==='2' ? 17*60 : 16*60;
-  if(longSector && sectors<=2) totalMin += 60;
-  resEl.textContent = minToHHMM(totalMin);
-  badge.textContent = 'Calculado';
-  badge.className = 'badge ok';
+  return res.filter((v,i,arr)=>arr.indexOf(v)===i).sort((x,y)=>x-y);
 }
-
-
-function calcRest(){
-  const loc = document.getElementById('restLocation').value;
-  const prevMin = hhmmToMin(document.getElementById('restPrevDuty').value);
-  const tzOn = document.getElementById('restTzToggle').checked;
-  document.getElementById('restTzBlock').style.display = tzOn ? 'block' : 'none';
-
-  const resEl = document.getElementById('restResult');
-  const badgeEl = document.getElementById('restBadge');
-  const noteEl = document.getElementById('restNote');
-
-  if(prevMin==null){
-    resEl.textContent='--:--'; badgeEl.textContent='Pendiente'; badgeEl.className='badge pending'; noteEl.textContent='';
-    return;
-  }
-
-  if(tzOn && loc==='base'){
-    const diff = document.getElementById('restTzDiff').value;
-    const elapsed = document.getElementById('restTzElapsed').value;
-    const nights = REST_TZ_TABLE[diff][elapsed];
-    resEl.textContent = nights + ' noches';
-    badgeEl.textContent = 'Calculado'; badgeEl.className = 'badge ok';
-    noteEl.textContent = `En base con diferencia horaria ≥4h: mínimo ${nights} noches locales de descanso (además, nunca inferior a la actividad anterior ni a 12h).`;
-    return;
-  }
-
-  let floorMin, note;
-  if(tzOn && loc==='away'){
-    floorMin = 840;
-    note = 'Fuera de base con diferencia horaria ≥4h: mínimo igual a la actividad anterior o 14h, lo que sea mayor.';
-  } else if(loc==='base'){
-    floorMin = 720;
-    note = 'En base: mínimo igual a la actividad anterior o 12h, lo que sea mayor.';
-  } else {
-    floorMin = 600;
-    note = 'Fuera de base: mínimo igual a la actividad anterior o 10h (incluye 8h de sueño + 1h necesidades fisiológicas + traslados), lo que sea mayor.';
-  }
-  resEl.textContent = minToHHMM(Math.max(prevMin, floorMin));
-  badgeEl.textContent = 'Calculado'; badgeEl.className = 'badge ok';
-  noteEl.textContent = note;
+// Cuadro 1 recorriendo el registro: zona a la que estás aclimatado y tiempo desde la presentación en ella
+function f2AccAuto(R, repTz, baseTz){
+  const T = [['B','D','D','D','D'],['B','X','D','D','D'],['B','X','X','D','D'],['B','X','X','X','D']];
+  let accTz = baseTz, since = null;
+  const step = (ms, tz)=>{
+    const d = Math.abs(f2Off(accTz, ms) - f2Off(tz, ms))/60;
+    if(d < 1 || since==null){ if(d < 1){ accTz = tz; } since = ms; return {st: d<1 ? 'D' : d<4 ? 'B' : 'X', d, el:0}; }
+    const el = (ms - since)/3600000;
+    const col = el<48 ? 0 : el<72 ? 1 : el<96 ? 2 : el<120 ? 3 : 4;
+    const row = d<4 ? 0 : d<=6 ? 1 : d<=9 ? 2 : 3;
+    const st = T[row][col];
+    if(st==='D'){ accTz = tz; since = ms; }
+    return {st, d, el};
+  };
+  f2Log().filter(e=>e.rep < R && e.repTz && e.type!=='sby').sort((a,b)=>a.rep-b.rep).forEach(e=>step(e.rep, e.repTz));
+  const prevTz = accTz;
+  const r = step(R, repTz);
+  const zone = z=>{ const k = Object.keys(F2_AIRPORTS).find(k=>F2_AIRPORTS[k][2]===z); return k || z.split('/').pop().replace(/_/g,' '); };
+  if(r.st==='B') return {state:'B', refTz:prevTz, text:`Aclimatación automática: <b>B</b>, sigues aclimatado a la hora de ${zone(prevTz)} (diferencia ${Math.round(r.d)} h, ${Math.floor(r.el)} h desde la presentación de referencia).`};
+  if(r.st==='D') return {state:'D', refTz:repTz, text:`Aclimatación automática: <b>D</b>, aclimatado a la hora local de ${zone(repTz)}.`};
+  return {state:'X', refTz:null, text:`Aclimatación automática: <b>X</b> (estado desconocido): diferencia ${Math.round(r.d)} h con ${zone(prevTz)} y ${Math.floor(r.el)} h desde la presentación de referencia.`};
 }
+// descanso semanal de recuperación
+function f2RecoveryHtml(log, R, dutyEnd, types, g, warn){
+  const duties = log.filter(e=>e.rep < R).sort((a,b)=>a.rep-b.rep);
+  let lastRec = null, recTz = null;
+  for(let i=duties.length-1; i>=0; i--){
+    const a = duties[i].dutyEnd, b = i===duties.length-1 ? R : duties[i+1].rep;
+    if(b - a >= 36*3600000 && f2Nights(a, b, duties[i].endTz).length >= 2){ lastRec = b; break; }
+  }
+  if(lastRec==null){ const m = f2Dt('f2RecD','f2RecT'); if(m!=null && m<=R) lastRec = m; }
+  if(lastRec==null) return f2Row('Descanso de recuperación', '<small>Sin datos: registra tu último descanso semanal (fin) o añade tus actividades anteriores.</small>', '', 'rec');
+  const disr = duties.filter(e=>e.rep >= lastRec && (e.types||[]).length).length + (types.length ? 1 : 0);
+  const limit = lastRec + 168*3600000;
+  const need = disr >= 4 ? 60 : 36;
+  if(dutyEnd > limit) warn.push(['err',`Esta actividad termina después del límite de 168 h desde el último descanso de recuperación (${f2Utc(limit)}).`]);
+  return f2Row('Último descanso de recuperación', `terminó ${f2Utc(lastRec)}`, '', 'rec') +
+    f2Row('Siguiente, como muy tarde', `empieza antes de ${f2Utc(limit)}<br><small>${need} h con 2 noches locales · ${disr} actividad(es) irregular(es) desde el último${disr>=4?' → 60 h':''}</small>`, need===60 ? 'f2-warnv' : '');
+}
+// acumulados (7.1.8)
+function f2CumHtml(entries, until, warn){
+  const dutySegs = [], flt = [];
+  entries.forEach(e=>{
+    if(!e || e.rep==null || e.dutyEnd==null) return;
+    if(e.type==='sby') dutySegs.push([e.rep, e.dutyEnd, 0.25]);
+    else dutySegs.push([e.rep, e.dutyEnd, 1]);
+    if(e.sbyS!=null) dutySegs.push([e.sbyS, e.rep, 0.25]);
+    if(e.block) flt.push([e.dutyEnd, e.block]);
+  });
+  const dutyIn = (a,b)=>dutySegs.reduce((s,[x,y,w])=>s + Math.max(0, Math.min(b,y) - Math.max(a,x))/60000*w, 0);
+  const fltIn = (a,b)=>flt.reduce((s,[t,m])=>s + (t>a && t<=b ? m : 0), 0);
+  const y0 = Date.UTC(new Date(until).getUTCFullYear(), 0, 1), D = 86400000;
+  const rows = [
+    ['Actividad 7 días', dutyIn(until-7*D, until), 60],
+    ['Actividad 14 días', dutyIn(until-14*D, until), 110],
+    ['Actividad 28 días', dutyIn(until-28*D, until), 190],
+    ['Actividad año natural', dutyIn(y0, until), 2000],
+    ['Vuelo 28 días', fltIn(until-28*D, until), 100],
+    ['Vuelo año natural', fltIn(y0, until), 900],
+    ['Vuelo 12 meses', fltIn(until-365*D, until), 1000]
+  ];
+  rows.forEach(([n,v,l])=>{ if(v > l*60) warn.push(['err',`${n}: ${f2Hm(v)} h, supera el límite de ${l} h (7.1.8).`]); });
+  return `<div class="f2-cum"><div class="f2-cum-h">Acumulados al final de esta actividad <i class="f2-i" onclick="f2Info('rec')">ⓘ</i></div>` + rows.map(([n,v,l])=>{
+    const p = Math.min(100, v/(l*60)*100), c = p>=100 ? 'var(--danger)' : p>=85 ? 'var(--amber)' : '#6ea8ff';
+    return `<div class="f2-bar"><span>${n}</span><span class="f2-bar-v">${f2Hm(v)} / ${l} h</span><div class="f2-bar-t"><div style="width:${p}%;background:${c}"></div></div></div>`;
+  }).join('') + `<p class="sub f2-note">Libres: mínimo 7 días por mes y 96 por año (RD 294/2004), no se calculan aquí.</p></div>`;
+}
+function f2RenderLog(){
+  const el = document.getElementById('f2LogList'); if(!el) return;
+  const l = f2Log().slice().sort((a,b)=>b.rep-a.rep), cut = Date.now() - 45*86400000;
+  const show = l.filter(e=>e.rep >= cut).slice(0, 40);
+  if(!l.length){ el.innerHTML = '<p class="sub f2-note">El registro está vacío. Guarda cada actividad con el botón de arriba (o añade las anteriores) para tener acumulados, aclimatación automática y descansos de recuperación.</p>'; return; }
+  const tn = {fdp:'FDP', sby:'IMAG', gnd:'TIERRA'};
+  el.innerHTML = `<div class="f2-cum-h">Registro (${l.length} actividades${l.length>show.length?', se muestran las últimas':''})</div>` + show.map(e=>
+    `<div class="f2-log"><span class="f2-log-t">${tn[e.type]||'FDP'}</span><span>${f2Utc(e.rep).replace(' UTC','')} ${e.repIata||e.repIcao||''} → ${e.endIata||e.endIcao||''} ${f2Utc(e.dutyEnd).slice(6,11)}</span><span class="f2-log-m">${f2Hm((e.dutyEnd-e.rep)/60000)}${e.block?' · vuelo '+f2Hm(e.block):''}${e.ext?' · ext':''}${(e.types||[]).length?' · '+e.types.join('/'):''}</span><button class="f2-x" onclick="f2DelEntry(${e.rep})">✕</button></div>`).join('');
+}
+function f2SaveDuty(){
+  calcFtl2();
+  if(!f2Last){ alert('Faltan datos de la actividad.'); return; }
+  if(!f2Last.real){ alert('Introduce los calzos reales (on-block) antes de guardarla en el registro.'); return; }
+  const l = f2Log().filter(e=>e.rep!==f2Last.rep);
+  l.push(f2Last); f2SetLog(l);
+  // preparar la siguiente: sale desde donde terminó, aclimatación automática
+  const g = id=>document.getElementById(id);
+  g('f2RepApt').value = f2Last.endIata || f2Last.endIcao;
+  const nx = new Date(f2Last.nextMs);
+  g('f2RepD').value = nx.toISOString().slice(0,10); g('f2RepT').value = nx.toISOString().slice(11,16);
+  ['f2OnT','f2Flt','f2Std','f2BlkT','f2SplitBrk','f2EndApt','f2PostT'].forEach(id=>{ if(g(id)) g(id).value=''; });
+  ['f2Sby','f2Del','f2Ext','f2Split','f2Post','f2Trav','f2IfrNo','f2Ifr9'].forEach(id=>{ if(g(id)) g(id).checked=false; });
+  g('f2OnD').value = '';
+  g('f2Acc').value = 'auto';
+  saveToolInputs(); calcFtl2();
+  g('f2RepApt').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function f2AddManual(){
+  const g = id=>document.getElementById(id);
+  const a1 = f2Apt(g('f2MApt1').value), a2 = f2Apt(g('f2MApt2').value) || a1;
+  const s = f2Dt('f2MD1','f2MT1'), e = f2Dt('f2MD2','f2MT2');
+  if(!a1 || s==null || e==null || e<=s){ alert('Indica aeropuerto, inicio y fin (el fin después del inicio).'); return; }
+  const type = g('f2MType').value, block = hhmmToMin(normTimeStr(g('f2MFlt').value||'')) || 0;
+  const types = [];
+  if(type!=='sby'){
+    const sm = f2LocalMin(s, a1.tz), em = f2LocalMin(e, a1.tz);
+    if(sm>=300 && sm<420) types.push('Madrugada');
+    if(em>=0 && em<120) types.push('Fin tarde');
+    if(f2InBand(s, e, a1.tz, 120, 300)>0) types.push('Nocturna');
+  }
+  const base = f2Apt(g('f2Base').value);
+  const atBase = base && a2.icao===base.icao, dur = (e-s)/60000;
+  const nextMs = type==='sby' ? null : e + Math.max(dur, (atBase?12:10)*60)*60000;
+  const l = f2Log().filter(x=>x.rep!==s);
+  l.push({type, rep:s, dutyEnd:e, fdpEnd:e, real:true, block, repIcao:a1.icao, repIata:a1.iata, repTz:a1.tz, endIcao:a2.icao, endIata:a2.iata, endTz:a2.tz, ext:false, aug:false, types, sbyS:null, nextMs});
+  f2SetLog(l);
+  ['f2MT1','f2MT2','f2MFlt'].forEach(id=>g(id).value='');
+  calcFtl2();
+}
+function f2DelEntry(rep){ if(!confirm('¿Borrar esta actividad del registro?')) return; f2SetLog(f2Log().filter(e=>e.rep!==rep)); calcFtl2(); }
+function f2ClearLog(){ if(!confirm('¿Borrar TODO el registro FTL? Esta acción no se puede deshacer (exporta antes una copia si la quieres).')) return; f2SetLog([]); calcFtl2(); }
+function f2Export(){
+  const blob = new Blob([JSON.stringify({app:'FlightBrief FTL', version:1, log:f2Log()}, null, 1)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'flightbrief-ftl-' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function f2Import(inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  f.text().then(t=>{
+    const d = JSON.parse(t), add = Array.isArray(d) ? d : d.log;
+    if(!Array.isArray(add)) throw new Error('formato');
+    const m = {}; f2Log().concat(add).forEach(e=>{ if(e && e.rep!=null && e.dutyEnd!=null) m[e.rep] = e; });
+    f2SetLog(Object.values(m)); calcFtl2(); alert(`Registro importado: ${add.length} actividades.`);
+  }).catch(()=>alert('No se pudo leer la copia (¿es un archivo exportado desde FlightBrief?).')).finally(()=>{ inp.value=''; });
+}
+// compatibilidad con la carga de ajustes guardados
+function calcFtl(){ calcFtl2(); }
+function calcRest(){}
 
 // ================= BRIEFING ENGINE =================
 
